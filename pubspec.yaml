@@ -1,0 +1,55 @@
+name: plantguard_ai
+description: AI-powered plant disease detection app.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  firebase_core: ^3.3.0
+  firebase_auth: ^5.1.0
+  cloud_firestore: ^5.2.0
+  firebase_storage: ^12.1.0
+
+  # Local history cache
+  shared_preferences: ^2.3.1
+
+  # Image display
+  cached_network_image: ^3.3.1
+
+  # Date formatting
+  intl: ^0.19.0
+  flutter:
+    sdk: flutter
+
+  # State Management
+  provider: ^6.1.1
+
+  # Camera & Image
+  camera: ^0.10.5+9
+  image_picker: ^1.0.7
+  permission_handler: ^11.3.0
+
+  # TFLite Inference
+  # TODO: Check pub.dev for the latest version before running
+  tflite_flutter: any        # ← let pub choose
+
+  image: ^4.1.7
+
+  # UI
+  cupertino_icons: ^1.0.6
+  percent_indicator: ^4.2.3
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    # TODO: Add your .tflite model and labels file here, then place them in assets/
+    - assets/models/plant_disease_model.tflite
+    - assets/models/labels.txt

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1081956484450",
+    "project_id": "plantguard-ai-6433a",
+    "storage_bucket": "plantguard-ai-6433a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1081956484450:android:ac868ea0af73aa042e183b",
+        "android_client_info": {
+          "package_name": "com.example.plantguard_ai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVbEdDae4jAClnt_8ot-X1r-zzHet1QUM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
