@@ -1,12 +1,10 @@
+Bacterial spot
+Early blight
+Late blight
+Leaf Mold
+Septoria leaf_spot
+Spider mites Two spotted spider mite
+Target Spot
+YellowLeaf Curl Virus
+Mosaic Virus
 Healthy
-Bacterial Blight
-Leaf Rust
-Powdery Mildew
-Early Blight
-Late Blight
-Healthy
-Bacterial Blight
-Leaf Rust
-Powdery Mildew
-Early Blight
-Late Blight

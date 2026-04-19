@@ -21,13 +21,13 @@ class ScanHistory {
 
   String get confidencePercent => '${(confidence * 100).toStringAsFixed(1)}%';
 
-  Map<String, dynamic> toMap({String? imageUrl}) => {
-    'diseaseName': diseaseName,
-    'confidence': confidence,
-    'treatment': treatment,
-    'imageUrl': imageUrl ?? this.imageUrl,
-    'scannedAt': Timestamp.fromDate(scannedAt),
-  };
+Map<String, dynamic> toMap() => {
+  'diseaseName': diseaseName,
+  'confidence': confidence,
+  'treatment': treatment,
+  'imagePath': imagePath,
+  'scannedAt': Timestamp.fromDate(scannedAt),
+};
 
   factory ScanHistory.fromMap(String id, Map<String, dynamic> map) {
     return ScanHistory(

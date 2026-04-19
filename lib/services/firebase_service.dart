@@ -1,13 +1,10 @@
-import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_storage/firebase_storage.dart';
 import '../models/scan_history.dart';
 
 class FirebaseService {
   final _auth = FirebaseAuth.instance;
   final _firestore = FirebaseFirestore.instance;
-  final _storage = FirebaseStorage.instance;
 
   User? get currentUser => _auth.currentUser;
   Stream<User?> get authStateChanges => _auth.authStateChanges();
@@ -49,22 +46,12 @@ class FirebaseService {
   Future<void> saveScan(ScanHistory scan) async {
     final uid = currentUser!.uid;
 
-    // Upload image to Firebase Storage
-    String? imageUrl;
-    if (scan.imagePath != null) {
-      final ref = _storage
-          .ref()
-          .child('scans/$uid/${DateTime.now().millisecondsSinceEpoch}.jpg');
-      await ref.putFile(File(scan.imagePath!));
-      imageUrl = await ref.getDownloadURL();
-    }
-
-    // Save to Firestore
+    // Save to Firestore with local image path only (no Storage)
     await _firestore
         .collection('users')
         .doc(uid)
         .collection('scans')
-        .add(scan.toMap(imageUrl: imageUrl));
+        .add(scan.toMap());
 
     // Increment scan counter
     await _firestore
